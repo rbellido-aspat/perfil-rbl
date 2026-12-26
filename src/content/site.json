@@ -1,13 +1,13 @@
 {
   "url": "https://rodney-bellido-de-luna.bdl.cl",
-  "idioma": "es-CL",
+  "idioma": "es-419",
   "indexable": false,
   "nombre": "Rodney Bellido de Luna",
-  "titular": "Ingeniero civil",
-  "intro": "",
-  "descripcion": "Sitio profesional de Rodney Bellido de Luna, ingeniero civil.",
-  "aviso": "Sitio en preparación. Muy pronto encontrarás aquí mi trayectoria profesional.",
+  "titulo": "Rodney Bellido de Luna, abro mercado en Latinoamérica para productos nuevos de construcción",
+  "descripcion": "Ayudo a fabricantes con productos innovadores para la construcción a entrar en Latinoamérica: encaje técnico, normas, primer piloto y red local.",
+  "correo": "Rodney@bdl.cl",
+  "asunto": "Quiero llevar mi producto a Latinoamérica",
+  "linkedin": "https://www.linkedin.com/in/rbellido/",
   "foto": "traje-sonrisa",
-  "foto_alt": "Retrato de Rodney Bellido de Luna",
-  "enlaces": []
+  "foto_alt": "Retrato de Rodney Bellido de Luna"
 }

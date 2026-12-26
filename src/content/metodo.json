@@ -1,0 +1,10 @@
+{
+  "titulo": "Del producto desconocido a la primera obra",
+  "etapas": [
+    { "titulo": "Encaje técnico", "texto": "Reviso tu evidencia y las condiciones reales de la obra. Te digo qué aporta tu producto, qué falta demostrar y dónde no conviene usarlo." },
+    { "titulo": "Norma y puerta de entrada", "texto": "Identifico qué norma lo respalda, cuál lo frena y en qué país conviene partir." },
+    { "titulo": "Caso económico", "texto": "Traduzco tus prestaciones en plazos, costos y riesgos que una constructora puede comparar con lo que hace hoy." },
+    { "titulo": "Primer piloto", "texto": "Defino contigo el alcance, los responsables y los indicadores, y acompaño la prueba en obra." },
+    { "titulo": "Red y adopción", "texto": "Te conecto con distribuidores, productores, calculistas, laboratorios y universidades, y capacito a quienes van a usarlo." }
+  ]
+}

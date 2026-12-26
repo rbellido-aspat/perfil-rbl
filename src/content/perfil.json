@@ -1,0 +1,20 @@
+{
+  "respaldo_titulo": "Ya recorrí ese camino",
+  "respaldo_intro": "Llevo más de una década difundiendo y aplicando el método de madurez, que estima la resistencia del hormigón directamente en la obra. Pasó de ser un concepto nuevo a tener norma propia, y participé en ese proceso.",
+  "respaldo": [
+    { "dato": "Chile", "texto": "Integré el comité técnico de la norma de madurez NCh3565 y expuse en 2018 sobre nuevas formas de controlar el hormigón en obra.", "accion": "Leer la nota del seminario", "url": "https://www.giatecscientific.com/company-news/exploring-chiles-new-nch170-concrete-standard-focus-maturity/" },
+    { "dato": "México", "texto": "Participé en el grupo de trabajo de la norma NMX-C-579-ONNCCE." },
+    { "dato": "Perú", "texto": "Expuse en UTEC sobre conexiones para prefabricados según ACI 318.", "accion": "Leer la reseña de UTEC", "url": "https://utec.edu.pe/blog-de-carreras/conexiones-en-prefabricados-segun-aci-318-sistemas-para-emular-estructuras-monoliticas" },
+    { "dato": "Manual MINVU", "texto": "Figuro entre los desarrolladores técnicos del Manual de Reparaciones y Refuerzos Estructurales de 2018.", "accion": "Abrir el manual", "url": "https://csustentable.minvu.gob.cl/wp-content/uploads/2018/04/MANUAL-DE-REPARACIONES-Y-REFUERZOS-ESTRUCTURALES-2018.pdf" },
+    { "dato": "Investigación", "texto": "Lideré proyectos de I+D financiados por CORFO y ANID." },
+    { "dato": "Libros", "texto": "Escribí tres manuales de diseño estructural: pretensados y postensados, puentes y madera." }
+  ],
+  "titulo": "Ingeniero, emprendedor y de terreno",
+  "parrafos": [
+    "Soy ingeniero civil en obras civiles de la Universidad Central de Chile. Llevo más de 15 años entre la consultoría, el diagnóstico estructural y la tecnología para el hormigón. Vivo en Santiago y trabajo en Latinoamérica, con experiencia también en España y Portugal.",
+    "Fundé y vendí tres empresas en Chile, de minería, software y refuerzos con fibra de carbono. Ahí aprendí a sostener ciclos de compra largos y a acompañar al primer cliente.",
+    "Te daré una opinión técnica directa, incluso si la evidencia indica que conviene ajustar tu producto o descartar una aplicación. Y cuando recomiende una marca con la que trabajo, te lo diré."
+  ],
+  "contacto_titulo": "¿Qué quieres llevar a obra?",
+  "contacto_texto": "Cuéntame qué hace tu producto, dónde ya funciona y a qué país quieres entrar."
+}

@@ -1,0 +1,23 @@
+{
+  "titulo": "Llego donde quieres entrar",
+  "intro": "Desde Santiago viajo a los mercados donde tu producto necesita a alguien presente. Elige un destino para verlo en el mapa.",
+  "base": { "ciudad": "Santiago", "pais": "Chile", "lon": -70.67, "lat": -33.45 },
+  "grupos": [
+    { "titulo": "Donde más viajo", "nivel": 1, "destinos": [
+      { "ciudad": "Lima", "pais": "Perú", "lon": -77.04, "lat": -12.05 },
+      { "ciudad": "Bogotá", "pais": "Colombia", "lon": -74.07, "lat": 4.71 },
+      { "ciudad": "Ciudad de Guatemala", "pais": "Guatemala", "lon": -90.51, "lat": 14.63 },
+      { "ciudad": "Ciudad de Panamá", "pais": "Panamá", "lon": -79.52, "lat": 8.98 },
+      { "ciudad": "Ciudad de México", "pais": "México", "lon": -99.13, "lat": 19.43 }
+    ] },
+    { "titulo": "También viajo a", "nivel": 2, "destinos": [
+      { "ciudad": "San Salvador", "pais": "El Salvador", "lon": -89.22, "lat": 13.69 },
+      { "ciudad": "Guayaquil", "pais": "Ecuador", "lon": -79.9, "lat": -2.19 }
+    ] },
+    { "titulo": "Con alcance en", "nivel": 3, "destinos": [
+      { "pais": "Costa Rica", "lon": -84.09, "lat": 9.93 },
+      { "pais": "República Dominicana", "lon": -69.93, "lat": 18.49 },
+      { "pais": "Puerto Rico", "lon": -66.11, "lat": 18.4 }
+    ] }
+  ]
+}

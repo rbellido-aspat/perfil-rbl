@@ -1,22 +1,24 @@
-"""Genera el sitio estático desde src/. No necesita dependencias.
+"""Genera el sitio estático desde src/ en dist/. No necesita dependencias.
 
-python build.py             compila a dist/ solo las secciones con "publicar": true
-python build.py --borrador  compila a dist-borrador/ todas, con la guía de las vacías
+python build.py
 """
 import hashlib
 import json
+import re
 import shutil
 import sys
 from html import escape as e
 from pathlib import Path
+from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent
 SRC = RAIZ / "src"
+SALIDA = RAIZ / "dist"
 
 
 def leer(ruta):
     texto = ruta.read_text(encoding="utf-8")
-    if "\u2014" in texto:
+    if re.search("[\u2013\u2014]", texto):
         sys.exit(f"{ruta.name}: tiene guion largo, usa coma.")
     try:
         return json.loads(texto)
@@ -24,42 +26,132 @@ def leer(ruta):
         sys.exit(f"{ruta.name}: JSON inválido, {err}")
 
 
-def enlace(texto, url):
-    if not url.startswith(("https://", "mailto:", "tel:")):
+SITIO = leer(SRC / "content/site.json")
+PORTADA, METODO, MAPA, LINEAS, PERFIL = (
+    leer(SRC / f"content/{n}.json") for n in ("portada", "metodo", "mapa", "lineas", "perfil"))
+
+
+def correo(asunto):
+    return f"mailto:{SITIO['correo'].lower()}?subject={quote(asunto)}"
+
+
+def enlace(item, clase="enlace"):
+    if not item.get("url"):
+        return ""
+    url = correo(f"Consulta sobre {item['nombre']}") if item["url"] == "correo" else item["url"]
+    if not url.startswith(("https://", "mailto:")):
         sys.exit(f"Enlace no admitido: {url}")
     rel = ' rel="noopener"' if url.startswith("https://") else ""
-    return f'<a href="{e(url)}"{rel}>{e(texto)}</a>'
+    return f'<a class="{clase}" href="{e(url)}"{rel}>{e(item["accion"])}</a>'
 
 
-def vacia(s):
-    return not s.get("parrafos") and not s.get("items")
+def portada():
+    return f"""<header class="portada" id="inicio">
+<canvas class="nube" data-nube="giro" aria-hidden="true"></canvas>
+<div class="ancho portada__texto">
+<h1>{e(PORTADA['titulo'])}</h1>
+<p class="bajada">{e(PORTADA['bajada'])}</p>
+<p class="acciones"><a class="boton" href="{e(correo(SITIO['asunto']))}">{e(PORTADA['accion'])}</a>
+<a class="boton boton--linea" href="#metodo">{e(PORTADA['secundaria'])}</a></p>
+</div>
+<button class="pausa" type="button" hidden>Pausar movimiento</button>
+</header>
+<section class="idea"><div class="ancho">
+<h2>{e(PORTADA['idea'])}</h2><p>{e(PORTADA['idea_texto'])}</p>
+</div></section>"""
 
 
-def seccion(s):
-    partes = [f"<p>{e(p)}</p>" for p in s.get("parrafos", [])]
-    items = []
-    for it in s.get("items", []):
-        titulo = enlace(it["titulo"], it["url"]) if it.get("url") else e(it["titulo"])
-        dato = f'<p class="dato">{e(it["dato"])}</p>' if it.get("dato") else ""
-        detalle = f'<p>{e(it["detalle"])}</p>' if it.get("detalle") else ""
-        items.append(f"<li><h3>{titulo}</h3>{dato}{detalle}</li>")
-    if items:
-        partes.append(f'<ul class="items">{"".join(items)}</ul>')
-    if vacia(s):
-        partes.append(f'<p class="guia">Pendiente. {e(s["guia"])}</p>')
-    return (f'<section class="ancho seccion" id="{e(s["id"])}">'
-            f'<h2>{e(s["titulo"])}</h2><div>{"".join(partes)}</div></section>')
+def metodo():
+    pasos = "".join(f'<li data-etapa="{i}"><h3>{e(x["titulo"])}</h3><p>{e(x["texto"])}</p></li>'
+                    for i, x in enumerate(METODO["etapas"], 1))
+    return f"""<section class="metodo" id="metodo"><div class="ancho">
+<h2>{e(METODO['titulo'])}</h2>
+<div class="metodo__cuerpo"><ol class="etapas">{pasos}</ol>
+<div class="metodo__obra"><canvas class="nube" data-nube="etapas" aria-hidden="true"></canvas></div></div>
+</div></section>"""
 
 
-def documento(sitio, titulo, cuerpo, version, indexable, extra=""):
+def respaldo():
+    filas = "".join(f'<div class="fila" data-entra><dt>{e(x["dato"])}</dt>'
+                    f'<dd><p>{e(x["texto"])}</p>{enlace(x)}</dd></div>' for x in PERFIL["respaldo"])
+    return f"""<section class="respaldo" id="experiencia"><div class="ancho">
+<div class="respaldo__cabeza"><h2>{e(PERFIL['respaldo_titulo'])}</h2><p>{e(PERFIL['respaldo_intro'])}</p></div>
+<dl>{filas}</dl>
+</div></section>"""
+
+
+def mapa():
+    """Proyección simple: 10 unidades por grado, con origen en 118 oeste y 33,5 norte."""
+    def punto(d):
+        return round((d["lon"] + 118) * 10), round((33.5 - d["lat"]) * 10)
+
+    bx, by = punto(MAPA["base"])
+    rutas, pines, grupos, n = "", "", "", 0
+    for g in MAPA["grupos"]:
+        botones = ""
+        for d in g["destinos"]:
+            x, y = punto(d)
+            cx, cy = min(x, bx) - round(abs(y - by) * 0.32), (y + by) // 2
+            rutas += f'<path class="ruta nivel{g["nivel"]}" data-lugar="{n}" pathLength="1" d="M{bx} {by}Q{cx} {cy} {x} {y}"/>'
+            pines += f'<path class="pin nivel{g["nivel"]}" data-lugar="{n}" data-x="{x}" data-y="{y}" d="M{x} {y}h0"/>'
+            ciudad = d.get("ciudad")
+            pais = f'<span>{e(d["pais"])}</span>' if ciudad and d["pais"] not in ciudad else ""
+            botones += f'<li><button type="button" data-lugar="{n}" aria-pressed="false">{e(ciudad or d["pais"])} {pais}</button></li>'
+            n += 1
+        grupos += f'<h3>{e(g["titulo"])}</h3><ul>{botones}</ul>'
+    tierra = (SRC / "img/mapa-puntos.txt").read_text(encoding="utf-8").strip()
+    return f"""<section class="mapa" id="mapa"><div class="ancho">
+<div class="mapa__texto"><h2>{e(MAPA['titulo'])}</h2><p>{e(MAPA['intro'])}</p></div>
+<div class="mapa__vista"><svg viewBox="0 0 840 895" role="img" aria-label="Mapa de Latinoamérica con rutas desde Santiago a cada destino">
+<g class="mapa__capa"><path class="tierra" d="{tierra}"/>{rutas}{pines}<path class="pin base" d="M{bx} {by}h0"/></g></svg>
+<div class="mapa__pie"><p aria-live="polite">Santiago, mi base</p><button class="mapa__todo" type="button" hidden>Ver todo</button></div></div>
+<div class="mapa__lista">{grupos}</div>
+</div></section>"""
+
+
+def lineas():
+    betas = "".join(f"""<article class="beta" data-entra>
+<div class="beta__texto"><p class="etiqueta">Beta</p><h4>{e(b['nombre'])}</h4><p>{e(b['texto'])}</p>{enlace(b, 'boton boton--azul')}</div>
+<img src="/{b['imagen']}.webp" srcset="/{b['imagen']}-720.webp 720w, /{b['imagen']}.webp 1280w" sizes="(max-width: 56rem) 90vw, 40rem" width="1280" height="760" loading="lazy" alt="{e(b['imagen_alt'])}">
+</article>""" for b in LINEAS["betas"])
+    filas = "".join(f'<li data-entra><h4>{e(x["nombre"])}</h4><p>{e(x["texto"])}</p>{enlace(x)}</li>'
+                    for x in LINEAS["lineas"])
+    return f"""<section class="lineas" id="lineas"><div class="ancho">
+<h2>{e(LINEAS['titulo'])}</h2>
+<div class="lineas__cabeza"><h3>{e(LINEAS['betas_titulo'])}</h3><p>{e(LINEAS['betas_intro'])}</p></div>
+{betas}
+<div class="lineas__cabeza"><h3>En el mercado</h3><p>{e(LINEAS['intro'])}</p></div>
+<ul class="lista">{filas}</ul>
+</div></section>"""
+
+
+def perfil():
+    foto = SITIO["foto"]
+    parrafos = "".join(f"<p>{e(p)}</p>" for p in PERFIL["parrafos"])
+    return f"""<section class="perfil" id="perfil"><div class="ancho">
+<img src="/{foto}-960.jpg" srcset="/{foto}-480.webp 480w, /{foto}-960.webp 960w" sizes="(max-width: 56rem) 80vw, 27rem" width="960" height="1200" loading="lazy" alt="{e(SITIO['foto_alt'])}">
+<div><h2>{e(PERFIL['titulo'])}</h2>{parrafos}</div>
+</div></section>"""
+
+
+def contacto():
+    return f"""<section class="contacto" id="contacto"><div class="ancho">
+<h2>{e(PERFIL['contacto_titulo'])}</h2><p>{e(PERFIL['contacto_texto'])}</p>
+<a class="correo" href="{e(correo(SITIO['asunto']))}">{e(SITIO['correo'])}</a>
+</div></section>"""
+
+
+def documento(titulo, cuerpo, version, indexable, extra=""):
     robots = "" if indexable else '<meta name="robots" content="noindex, nofollow">\n'
     return f"""<!DOCTYPE html>
-<html lang="{e(sitio['idioma'])}">
+<html lang="{e(SITIO['idioma'])}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06242f">
 <title>{e(titulo)}</title>
 {robots}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fuentes/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v={version}">
 {extra}</head>
 <body>
@@ -70,74 +162,72 @@ def documento(sitio, titulo, cuerpo, version, indexable, extra=""):
 """
 
 
+def revisar(html):
+    """La política de seguridad del sitio bloquea esto en Azure, pero no en local."""
+    if re.search(r"\sstyle=|<style|\son[a-z]+=", html):
+        sys.exit("El HTML tiene estilos o código en línea, la política de seguridad los bloquea.")
+    lista = RAIZ / "Interno/palabras_vetadas.txt"  # solo existe en local
+    for palabra in lista.read_text(encoding="utf-8").split("\n") if lista.exists() else []:
+        if palabra.strip() and palabra.strip().lower() in html.lower():
+            sys.exit(f"El sitio contiene un texto vetado: {palabra}")
+
+
 def main():
-    borrador = "--borrador" in sys.argv[1:]
-    salida = RAIZ / ("dist-borrador" if borrador else "dist")
-    sitio = leer(SRC / "content/site.json")
-    indexable = sitio["indexable"] is True and not borrador
-    secciones = [leer(p) for p in sorted((SRC / "content/secciones").glob("*.json"))]
-    if not borrador:
-        secciones = [s for s in secciones if s["publicar"]]
-        for s in secciones:
-            if vacia(s):
-                sys.exit(f'La sección "{s["titulo"]}" está marcada para publicar y no tiene contenido.')
-        if indexable and (not secciones or sitio["aviso"]):
-            sys.exit("Para indexar el sitio publica al menos una sección y borra el aviso.")
-
-    shutil.rmtree(salida, ignore_errors=True)
-    salida.mkdir()
-    for archivo in (SRC / "assets").iterdir():
-        shutil.copy(archivo, salida)
-    foto = sitio["foto"]
+    indexable = SITIO["indexable"] is True
+    shutil.rmtree(SALIDA, ignore_errors=True)
+    shutil.copytree(SRC / "assets", SALIDA)
     for sufijo in ("480.webp", "960.webp", "960.jpg"):
-        shutil.copy(SRC / f"fotos/{foto}-{sufijo}", salida)
-    version = hashlib.sha256((SRC / "assets/site.css").read_bytes()).hexdigest()[:8]
-
-    url = sitio["url"]
-    persona = {
-        "@context": "https://schema.org", "@type": "Person",
-        "name": sitio["nombre"], "url": f"{url}/", "image": f"{url}/{foto}-960.jpg",
-        "jobTitle": sitio["titular"], "description": sitio["descripcion"],
-    }
-    perfiles = [x["url"] for x in sitio["enlaces"] if x["url"].startswith("https://")]
-    if perfiles:
-        persona["sameAs"] = perfiles
-    datos = json.dumps(persona, ensure_ascii=False).replace("<", "\\u003c")
-    titulo = f'{sitio["nombre"]}, {sitio["titular"][:1].lower()}{sitio["titular"][1:]}'
-    extra = f"""<meta name="description" content="{e(sitio['descripcion'])}">
+        shutil.copy(SRC / f"fotos/{SITIO['foto']}-{sufijo}", SALIDA)
+    for b in LINEAS["betas"]:
+        for sufijo in ("", "-720"):
+            shutil.copy(SRC / f"img/{b['imagen']}{sufijo}.webp", SALIDA)
+    version = hashlib.sha256((SRC / "assets/site.css").read_bytes()
+                             + (SRC / "assets/nube.js").read_bytes()).hexdigest()[:8]
+    url, foto = SITIO["url"], SITIO["foto"]
+    persona = json.dumps({
+        "@context": "https://schema.org", "@type": "Person", "name": SITIO["nombre"],
+        "url": f"{url}/", "image": f"{url}/{foto}-960.jpg", "description": SITIO["descripcion"],
+        "email": SITIO["correo"].lower(), "sameAs": [SITIO["linkedin"]],
+        "alumniOf": "Universidad Central de Chile",
+    }, ensure_ascii=False).replace("<", "\\u003c")
+    extra = f"""<meta name="description" content="{e(SITIO['descripcion'])}">
 <link rel="canonical" href="{url}/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="{e(titulo)}">
-<meta property="og:description" content="{e(sitio['descripcion'])}">
+<meta property="og:title" content="{e(SITIO['titulo'])}">
+<meta property="og:description" content="{e(SITIO['descripcion'])}">
 <meta property="og:url" content="{url}/">
 <meta property="og:image" content="{url}/{foto}-960.jpg">
-<script type="application/ld+json">{datos}</script>
+<script type="application/ld+json">{persona}</script>
+<script src="/nube.js?v={version}" defer></script>
 """
-    menu = ""
-    if secciones:
-        puntos = "".join(f'<li><a href="#{e(s["id"])}">{e(s["titulo"])}</a></li>' for s in secciones)
-        menu = f'<nav class="menu" aria-label="Secciones"><ul class="ancho">{puntos}</ul></nav>'
-    intro = f'<p class="intro">{e(sitio["intro"])}</p>' if sitio["intro"] else ""
-    aviso = f'<p class="aviso">{e(sitio["aviso"])}</p>' if sitio["aviso"] else ""
-    enlaces = "".join(f'<li>{enlace(x["texto"], x["url"])}</li>' for x in sitio["enlaces"])
-    enlaces = f'<ul class="enlaces">{enlaces}</ul>' if enlaces else ""
-    cuerpo = f"""{menu}
+    menu = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in (
+        ("metodo", "Cómo trabajo"), ("experiencia", "Experiencia"), ("mapa", "Dónde llego"),
+        ("lineas", "Líneas de trabajo"), ("perfil", "Perfil")))
+    cuerpo = f"""<nav class="barra" aria-label="Principal"><div class="ancho">
+<a class="marca" href="#inicio">{e(SITIO['nombre'])}</a><ul>{menu}</ul>
+<a class="boton boton--chico" href="#contacto">Contacto</a></div></nav>
 <main id="contenido">
-<header class="portada"><div class="ancho">
-<div><h1>{e(sitio['nombre'])}</h1><p class="titular">{e(sitio['titular'])}</p>{intro}{aviso}{enlaces}</div>
-<img src="/{foto}-960.jpg" srcset="/{foto}-480.webp 480w, /{foto}-960.webp 960w" sizes="(max-width: 46rem) 18rem, 26rem" width="960" height="1200" alt="{e(sitio['foto_alt'])}" fetchpriority="high">
-</div></header>
-{"".join(seccion(s) for s in secciones)}
+{portada()}
+{metodo()}
+{respaldo()}
+{mapa()}
+{lineas()}
+{perfil()}
+{contacto()}
 </main>
-<footer class="ancho pie">{e(sitio['nombre'])}</footer>"""
+<footer class="pie"><div class="ancho"><p>{e(SITIO['nombre'])}, Santiago de Chile</p>
+<a href="{e(SITIO['linkedin'])}" rel="noopener me">LinkedIn</a>
+<p>Las marcas mencionadas pertenecen a sus titulares.</p></div></footer>"""
 
     def escribir(nombre, texto):
-        (salida / nombre).write_text(texto, encoding="utf-8", newline="\n")
+        (SALIDA / nombre).write_text(texto, encoding="utf-8", newline="\n")
 
-    escribir("index.html", documento(sitio, titulo, cuerpo, version, indexable, extra))
+    pagina = documento(SITIO["titulo"], cuerpo, version, indexable, extra)
+    revisar(pagina)
+    escribir("index.html", pagina)
     error = ('<main id="contenido" class="ancho simple"><h1>Esta página no existe</h1>'
-             '<p><a href="/">Ir al inicio</a></p></main>')
-    escribir("404.html", documento(sitio, "Página no encontrada", error, version, False))
+             '<p><a class="boton" href="/">Ir al inicio</a></p></main>')
+    escribir("404.html", documento("Página no encontrada", error, version, False))
 
     # Mientras no se indexa, se permite rastrear: así el buscador puede leer el noindex.
     robots = "User-agent: *\nAllow: /\n"
@@ -152,7 +242,7 @@ def main():
     if not indexable:
         config["globalHeaders"]["X-Robots-Tag"] = "noindex, nofollow"
     escribir("staticwebapp.config.json", json.dumps(config, ensure_ascii=False, indent=2))
-    print(f"{salida.name}: {len(secciones)} secciones, indexable: {'sí' if indexable else 'no'}")
+    print(f"dist: listo, indexable: {'sí' if indexable else 'no'}")
 
 
 if __name__ == "__main__":

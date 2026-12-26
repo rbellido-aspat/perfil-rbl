@@ -1,0 +1,23 @@
+{
+  "titulo": "Mis líneas de trabajo",
+  "intro": "Tecnologías que hoy desarrollo o llevo al mercado.",
+  "betas_titulo": "Aplicaciones en prueba",
+  "betas_intro": "Esta es la puerta de entrada a lo que estoy creando. Úsalas y cuéntame qué mejorarías.",
+  "betas": [
+    {
+      "nombre": "antesismo",
+      "texto": "Conoce el comportamiento sísmico esperado de un edificio a partir de sus planos municipales: 21 indicadores, daño esperado y un informe firmado.",
+      "accion": "Entrar a antesismo",
+      "url": "https://antesismo.bdl.cl/",
+      "imagen": "antesismo",
+      "imagen_alt": "Página de antesismo con el semáforo de 21 indicadores de un edificio de 1963"
+    }
+  ],
+  "lineas": [
+    { "nombre": "BDL", "texto": "Diagnóstico y monitoreo de hormigón. Radiografía estructural, armaduras y corrosión, antes de perforar, reparar o intervenir.", "accion": "Ver servicios de BDL", "url": "https://servicios.bdl.cl/" },
+    { "nombre": "Giatec LATAM", "texto": "Sensores y datos en tiempo real para saber cuándo el hormigón está listo.", "accion": "Ver Giatec LATAM", "url": "https://giatec-latam.bdl.cl/" },
+    { "nombre": "NMB Splice Sleeve", "texto": "Conexiones para prefabricados que emulan una estructura monolítica.", "accion": "Ver NMB Splice Sleeve", "url": "https://splicesleeve.bdl.cl/" },
+    { "nombre": "ERVD-iCOR", "texto": "Metodología propia para distinguir el deterioro previo del daño que dejó un sismo.", "accion": "Preguntar por ERVD-iCOR", "url": "correo" },
+    { "nombre": "ASPAT", "texto": "Diagnóstico no destructivo al servicio del patrimonio construido.", "accion": "Conocer ASPAT", "url": "https://www.aspat.cl/" }
+  ]
+}
