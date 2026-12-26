@@ -13,6 +13,8 @@ El contenido vive en `src/content/`:
 
 - `site.json`: nombre, correo, foto, textos para buscadores e indexación.
 - `portada.json`, `metodo.json`, `perfil.json`: textos de la página.
+- `trayectoria.json`: los cuatro conceptos, la trayectoria y la forma de trabajar.
+- `conferencias.json`: charla destacada y lista de videos.
 - `mapa.json`: ciudades y países, en tres niveles.
 - `lineas.json`: líneas de trabajo y aplicaciones en prueba. Una aplicación nueva es un elemento más en `betas`, con su imagen en `src/img/` (`nombre.webp` de 1280 px y `nombre-720.webp`).
 

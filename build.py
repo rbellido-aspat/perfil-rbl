@@ -27,8 +27,8 @@ def leer(ruta):
 
 
 SITIO = leer(SRC / "content/site.json")
-PORTADA, METODO, MAPA, LINEAS, PERFIL = (
-    leer(SRC / f"content/{n}.json") for n in ("portada", "metodo", "mapa", "lineas", "perfil"))
+PORTADA, METODO, TRAYECTORIA, CONFERENCIAS, MAPA, LINEAS, PERFIL = (
+    leer(SRC / f"content/{n}.json") for n in ("portada", "metodo", "trayectoria", "conferencias", "mapa", "lineas", "perfil"))
 
 
 def correo(asunto):
@@ -71,11 +71,46 @@ def metodo():
 </div></section>"""
 
 
+def trayectoria():
+    t = TRAYECTORIA
+    caminos = "".join(f'<li data-entra><h3>{e(x["nombre"])}</h3><p>{e(x["texto"])}</p>'
+                      f'<p class="dolor">{e(x["dolor"])}</p></li>' for x in t["caminos"])
+    etapas = "".join(f'<li data-entra><p class="cuando">{e(x["cuando"])}</p><div><h3>{e(x["titulo"])}</h3>'
+                     f'<p>{e(x["texto"])}</p></div></li>' for x in t["etapas"])
+    forma = "".join(f'<li data-entra><h3>{e(x["titulo"])}</h3><p>{e(x["texto"])}</p></li>' for x in t["forma"])
+    return f"""<section class="camino" id="experiencia"><div class="ancho">
+<div class="cabeza"><h2>{e(t['camino_titulo'])}</h2><p>{e(t['camino_intro'])}</p></div>
+<ol class="caminos">{caminos}</ol>
+</div></section>
+<section class="trayectoria" id="trayectoria"><div class="ancho">
+<div class="trayectoria__cabeza"><h2>{e(t['titulo'])}</h2><p>{e(t['intro'])}</p></div>
+<ol class="tramos">{etapas}</ol>
+</div></section>
+<section class="forma" id="forma"><div class="ancho">
+<h2>{e(t['forma_titulo'])}</h2><ol>{forma}</ol>
+</div></section>"""
+
+
+def conferencias():
+    c, d = CONFERENCIAS, CONFERENCIAS["destacada"]
+    filas = "".join(f'<li data-entra><span class="anio">{e(x["año"])}</span><div><h3>{e(x["nombre"])}</h3>'
+                    f'<p>{e(x["tipo"])}</p></div>{enlace(x)}</li>' for x in c["charlas"])
+    return f"""<section class="charlas" id="conferencias"><div class="ancho">
+<div class="cabeza"><h2>{e(c['titulo'])}</h2><p>{e(c['intro'])}</p></div>
+<article class="destacada" data-entra>
+<img src="/{d['imagen']}.webp" srcset="/{d['imagen']}-720.webp 720w, /{d['imagen']}.webp 1292w" sizes="(max-width: 56rem) 92vw, 46rem" width="1292" height="726" loading="lazy" alt="{e(d['imagen_alt'])}">
+<div><h3>{e(d['nombre'])}</h3><p>{e(d['lugar'])}</p><p>{e(d['texto'])}</p>{enlace(d, 'boton')}</div>
+</article>
+<ul class="filas">{filas}</ul>
+<p class="acciones"><a class="boton" href="{e(correo(c['asunto']))}">{e(c['invitar'])}</a>{enlace(c['todas'], 'boton boton--linea')}</p>
+</div></section>"""
+
+
 def respaldo():
     filas = "".join(f'<div class="fila" data-entra><dt>{e(x["dato"])}</dt>'
                     f'<dd><p>{e(x["texto"])}</p>{enlace(x)}</dd></div>' for x in PERFIL["respaldo"])
-    return f"""<section class="respaldo" id="experiencia"><div class="ancho">
-<div class="respaldo__cabeza"><h2>{e(PERFIL['respaldo_titulo'])}</h2><p>{e(PERFIL['respaldo_intro'])}</p></div>
+    return f"""<section class="respaldo" id="evidencia"><div class="ancho">
+<div class="cabeza"><h2>{e(PERFIL['respaldo_titulo'])}</h2><p>{e(PERFIL['respaldo_intro'])}</p></div>
 <dl>{filas}</dl>
 </div></section>"""
 
@@ -178,7 +213,7 @@ def main():
     shutil.copytree(SRC / "assets", SALIDA)
     for sufijo in ("480.webp", "960.webp", "960.jpg"):
         shutil.copy(SRC / f"fotos/{SITIO['foto']}-{sufijo}", SALIDA)
-    for b in LINEAS["betas"]:
+    for b in [*LINEAS["betas"], CONFERENCIAS["destacada"]]:
         for sufijo in ("", "-720"):
             shutil.copy(SRC / f"img/{b['imagen']}{sufijo}.webp", SALIDA)
     version = hashlib.sha256((SRC / "assets/site.css").read_bytes()
@@ -201,7 +236,8 @@ def main():
 <script src="/nube.js?v={version}" defer></script>
 """
     menu = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in (
-        ("metodo", "Cómo trabajo"), ("experiencia", "Experiencia"), ("mapa", "Dónde llego"),
+        ("metodo", "Cómo trabajo"), ("experiencia", "Experiencia"), ("trayectoria", "Trayectoria"),
+        ("conferencias", "Conferencias"), ("mapa", "Dónde llego"),
         ("lineas", "Líneas de trabajo"), ("perfil", "Perfil")))
     cuerpo = f"""<nav class="barra" aria-label="Principal"><div class="ancho">
 <a class="marca" href="#inicio">{e(SITIO['nombre'])}</a><ul>{menu}</ul>
@@ -209,7 +245,9 @@ def main():
 <main id="contenido">
 {portada()}
 {metodo()}
+{trayectoria()}
 {respaldo()}
+{conferencias()}
 {mapa()}
 {lineas()}
 {perfil()}

@@ -1,0 +1,65 @@
+{
+  "camino_titulo": "Ya recorrí el camino, varias veces",
+  "camino_intro": "Cuatro veces llevé al mercado un concepto que casi nadie pedía todavía. Cambió la tecnología y me reinventé con ella. El oficio fue el mismo: encontrar el dolor y demostrar la solución.",
+  "caminos": [
+    {
+      "nombre": "Fibra de carbono",
+      "texto": "Refuerzo y reparación de hormigón armado.",
+      "dolor": "Reforzar una estructura sin demolerla."
+    },
+    {
+      "nombre": "Radiografía estructural",
+      "texto": "Ensayos no destructivos de hormigón, con BDL.",
+      "dolor": "Saber qué hay dentro antes de perforar."
+    },
+    {
+      "nombre": "Sensores de madurez",
+      "texto": "Monitoreo de la resistencia del hormigón, con Giatec.",
+      "dolor": "Decidir en obra sin esperar la probeta."
+    },
+    {
+      "nombre": "Escaneo 3D",
+      "texto": "Levantamiento digital de estructuras, con ASPAT.",
+      "dolor": "Conocer una estructura antes de intervenirla."
+    }
+  ],
+  "titulo": "Mente de fundador, cultura de empresa global",
+  "intro": "Un fundador sabe un poco de todo y, sobre todo, sabe vender la solución a un dolor. Una empresa global pide otra cosa: alinearse, documentar y avanzar con equipos de varios países. Trabajo con las dos cabezas.",
+  "etapas": [
+    {
+      "cuando": "Emprendimiento",
+      "titulo": "Aprendí a construir empresas y abrir mercados",
+      "texto": "La ingeniería aplicada a la minería, el software y el refuerzo estructural me enseñaron a trabajar con ciclos de compra largos y a acompañar al primer cliente."
+    },
+    {
+      "cuando": "BDL",
+      "titulo": "Mantengo el vínculo con las estructuras reales",
+      "texto": "Trabajo en diagnóstico del hormigón, monitoreo y rehabilitación. Conozco la responsabilidad de emitir recomendaciones que otros usarán para intervenir una estructura."
+    },
+    {
+      "cuando": "Giatec en Latinoamérica",
+      "titulo": "Conecto tecnología, clientes y equipos locales",
+      "texto": "Adapto la propuesta de una empresa global a cada país, y coordino con fabricantes, distribuidores y equipos de obra."
+    },
+    {
+      "cuando": "Transferencia técnica",
+      "titulo": "Comparto lo que aprendo",
+      "texto": "Participo en normas, conferencias, publicaciones y actividades con universidades y gremios."
+    }
+  ],
+  "forma_titulo": "Una propuesta que puedes evaluar con tus propios datos",
+  "forma": [
+    {
+      "titulo": "Entiendo tu problema",
+      "texto": "Parto por la decisión que necesitas tomar, el costo del problema y las restricciones del equipo."
+    },
+    {
+      "titulo": "Diseño una prueba",
+      "texto": "Defino contigo el alcance, los responsables, el plazo y los indicadores: ciclo, costo, consumo o calidad de los datos."
+    },
+    {
+      "titulo": "Reviso y acompaño",
+      "texto": "Comparo los resultados con la situación inicial y definimos si corresponde ampliar, ajustar o detener."
+    }
+  ]
+}

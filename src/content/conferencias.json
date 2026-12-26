@@ -1,0 +1,56 @@
+{
+  "titulo": "En el escenario y en línea",
+  "intro": "Un concepto nuevo se vende primero explicándolo bien. Doy conferencias, seminarios y webinars para constructoras, proveedores, laboratorios, institutos y gremios.",
+  "destacada": {
+    "nombre": "Construction Innovation Day 2026",
+    "lugar": "Guatemala",
+    "texto": "Cómo monitorear la resistencia real del concreto en obra.",
+    "accion": "Ver la charla",
+    "url": "https://www.youtube.com/watch?v=PARSc_wHcoM&t=680s",
+    "imagen": "conferencia",
+    "imagen_alt": "Rodney Bellido de Luna en el escenario del Construction Innovation Day 2026 en Guatemala"
+  },
+  "charlas": [
+    {
+      "año": "2024",
+      "nombre": "Optimización de mezclas de concreto con IA para reducir CO2",
+      "tipo": "Seminario",
+      "accion": "Ver seminario",
+      "url": "https://www.youtube.com/watch?v=yPr35pagrEc"
+    },
+    {
+      "año": "2024",
+      "nombre": "Conecta Conversa, de Calidad Cloud",
+      "tipo": "Conversación",
+      "accion": "Ver conversación",
+      "url": "https://www.youtube.com/watch?v=dC3jWBkoCVI"
+    },
+    {
+      "año": "2022",
+      "nombre": "Digitalización de curvas de concreto, Perú",
+      "tipo": "Conferencia internacional",
+      "accion": "Ver conferencia",
+      "url": "https://www.youtube.com/watch?v=o8cakEKhEKc"
+    },
+    {
+      "año": "2020",
+      "nombre": "Usos prácticos del método de madurez",
+      "tipo": "Charla",
+      "accion": "Ver charla",
+      "url": "https://www.youtube.com/watch?v=nb5uRMzfgLM"
+    },
+    {
+      "año": "2018",
+      "nombre": "Sensores de madurez, Instituto del Cemento y del Hormigón de Chile",
+      "tipo": "Presentación",
+      "accion": "Ver presentación",
+      "url": "https://www.youtube.com/watch?v=DIEdFjTOQ4Q"
+    }
+  ],
+  "invitar": "Invítame a tu evento",
+  "asunto": "Invitación a dar una conferencia",
+  "todas": {
+    "accion": "Ver todas las conferencias y videos",
+    "url": "https://giatec-latam.bdl.cl/conferencias/"
+  }
+}

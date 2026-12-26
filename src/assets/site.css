@@ -52,7 +52,7 @@ a { color: inherit; }
 .barra { position: sticky; top: 0; z-index: 20; background: var(--noche); border-bottom: 1px solid var(--linea-noche); }
 .barra .ancho { display: flex; align-items: center; gap: 2rem; min-height: 4.25rem; }
 .marca { margin-right: auto; font: 600 1.2rem/1.2 var(--titulos); color: var(--blanco); text-decoration: none; white-space: nowrap; padding-left: .8rem; border-left: 3px solid var(--rojo); }
-.barra ul { display: flex; gap: 1.75rem; }
+.barra ul { display: flex; gap: 1.5rem; }
 .barra li a { display: inline-block; padding: .6rem 0; font-size: .97rem; text-decoration: none; transition: color .2s var(--sale); }
 .barra li a:hover { color: var(--blanco); text-decoration: underline; text-decoration-color: var(--verde); text-decoration-thickness: 2px; text-underline-offset: .5em; }
 
@@ -88,11 +88,55 @@ a { color: inherit; }
 .js .etapas li:not(.activa) { opacity: .62; }
 .js .etapas .activa { transform: translateX(.75rem); }
 
+/* Camino, trayectoria y forma de trabajar */
+.cabeza { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: 3.5rem; }
+.cabeza p { font-size: 1.125rem; }
+.camino { background: var(--claro); color: var(--texto-claro); padding-block: var(--aire); }
+.camino h2, .camino h3, .trayectoria h2 { color: var(--petroleo); }
+.caminos { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; counter-reset: camino; padding-top: 4.5rem; }
+.caminos::before, .caminos::after { content: ""; position: absolute; top: 1.4rem; left: 0; right: 0; height: 4px; background: var(--hormigon); }
+.caminos::after { background: var(--verde); transform-origin: left; }
+.caminos li { position: relative; counter-increment: camino; }
+.caminos li::before { content: counter(camino); position: absolute; z-index: 1; top: -4.5rem; left: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--petroleo); color: var(--blanco); font: 600 1.35rem/1 var(--titulos); }
+.caminos h3 { font-size: 1.7rem; }
+.caminos p { margin-top: .7rem; }
+.caminos .dolor { font-weight: 600; color: var(--grafito); }
+.trayectoria { background: var(--blanco); color: var(--texto-claro); padding-block: var(--aire); }
+.trayectoria .ancho { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 4rem; }
+.trayectoria__cabeza { position: sticky; top: 7rem; align-self: start; }
+.trayectoria__cabeza h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
+.trayectoria__cabeza p { margin-top: 1.4rem; font-size: 1.125rem; }
+.tramos li { padding-block: 0 3.25rem; padding-left: 2rem; border-left: 4px solid var(--hormigon); }
+.tramos li:last-child { padding-bottom: 0; }
+.tramos h3 { margin-top: .35rem; font-size: 1.75rem; color: var(--grafito); }
+.tramos p { margin-top: .6rem; }
+.tramos .cuando { margin: 0; font-weight: 600; color: var(--petroleo); }
+.forma { background: var(--petroleo); color: var(--blanco); padding-block: var(--aire); }
+.forma h2 { max-width: 15em; }
+.forma ol { counter-reset: forma; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3.5rem; }
+.forma li { counter-increment: forma; padding-top: 1.5rem; border-top: 1px solid var(--texto-noche); }
+.forma h3 { font-size: 1.6rem; }
+.forma h3::before { content: counter(forma) ". "; }
+.forma p { margin-top: .8rem; }
+
+/* Conferencias */
+.charlas { background: var(--noche-2); padding-block: var(--aire); }
+.destacada { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2.5rem; align-items: center; }
+.destacada img { width: 100%; border-radius: 8px; }
+.destacada h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.destacada p { margin-top: .7rem; }
+.destacada .boton { margin-top: 1.6rem; }
+.filas { margin-top: 3.5rem; border-bottom: 1px solid var(--linea-noche); }
+.filas li { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: .4rem 2rem; align-items: center; padding-block: 1.25rem; border-top: 1px solid var(--linea-noche); }
+.filas h3 { font-size: 1.35rem; }
+.anio { font: 600 1.5rem/1 var(--titulos); color: var(--verde); }
+.charlas .enlace { color: var(--blanco); }
+.charlas .enlace:hover { color: var(--verde-luz); }
+.charlas .boton--linea:hover { background: var(--petroleo); }
+
 /* Experiencia */
 .respaldo { background: var(--claro); color: var(--texto-claro); padding-block: var(--aire); }
 .respaldo h2, .lineas h2, .lineas h3, .lineas h4, .perfil h2 { color: var(--petroleo); }
-.respaldo__cabeza { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: 3.5rem; }
-.respaldo__cabeza p { font-size: 1.125rem; }
 .fila { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .4rem 3rem; align-items: baseline; padding-block: 1.6rem; border-top: 1px solid var(--hormigon); }
 .fila dt { font: 600 clamp(1.6rem, 3vw, 2.3rem)/1.1 var(--titulos); letter-spacing: -.01em; color: var(--grafito); }
 .fila dd { display: grid; gap: .3rem; justify-items: start; }
@@ -173,18 +217,29 @@ a { color: inherit; }
   @supports (animation-timeline: view()) {
     .idea h2 { animation: descubre linear both; animation-timeline: view(); animation-range: entry 25% cover 45%; }
     @keyframes descubre { from { clip-path: inset(0 100% -10% 0); transform: translateX(-.2em); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
+    .caminos { view-timeline: --camino block; }
+    .caminos::after { animation: avanza linear both; animation-timeline: --camino; animation-range: entry 40% cover 60%; }
+    @keyframes avanza { from { transform: scaleX(0); } to { transform: none; } }
+    @media (max-width: 56rem) { .caminos::after { animation-name: baja; } }
+    @keyframes baja { from { transform: scaleY(0); } to { transform: none; } }
     .beta img { animation: acerca linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
     @keyframes acerca { from { transform: translateX(14%); } to { transform: none; } }
   }
 }
-@media (max-width: 64rem) { .barra ul { display: none; } }
+@media (max-width: 72rem) { .barra ul { display: none; } }
 @media (max-width: 56rem) {
   .portada { min-height: 0; }
   .portada .nube { position: static; width: 100%; height: 44svh; grid-row: 2; }
   .portada__texto { padding-block: 2.75rem 0; }
   .portada h1, .bajada { width: auto; }
   .pausa { bottom: .5rem; }
-  .idea .ancho, .respaldo__cabeza, .fila, .beta, .mapa .ancho, .perfil .ancho { grid-template-columns: minmax(0, 1fr); }
+  .idea .ancho, .cabeza, .trayectoria .ancho, .forma ol, .destacada, .fila, .beta, .mapa .ancho, .perfil .ancho { grid-template-columns: minmax(0, 1fr); }
+  .trayectoria__cabeza { position: static; }
+  .caminos { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 4.5rem; }
+  .caminos::before, .caminos::after { top: 0; bottom: 0; left: 1.4rem; right: auto; width: 4px; height: auto; }
+  .caminos::after { transform-origin: top; }
+  .caminos li::before { top: 0; left: -4.5rem; }
+  .filas li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .perfil .ancho { gap: 2.5rem; }
   .perfil img { max-width: 24rem; }
   .beta { padding-right: 0; padding-bottom: 0; }
