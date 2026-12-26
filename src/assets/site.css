@@ -93,11 +93,11 @@ a { color: inherit; }
 .cabeza p { font-size: 1.125rem; }
 .camino { background: var(--claro); color: var(--texto-claro); padding-block: var(--aire); }
 .camino h2, .camino h3, .trayectoria h2 { color: var(--petroleo); }
-.caminos { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; counter-reset: camino; padding-top: 4.5rem; }
+.caminos { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; padding-top: 4.5rem; }
 .caminos::before, .caminos::after { content: ""; position: absolute; top: 1.4rem; left: 0; right: 0; height: 4px; background: var(--hormigon); }
 .caminos::after { background: var(--verde); transform-origin: left; }
-.caminos li { position: relative; counter-increment: camino; }
-.caminos li::before { content: counter(camino); position: absolute; z-index: 1; top: -4.5rem; left: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--petroleo); color: var(--blanco); font: 600 1.35rem/1 var(--titulos); }
+.caminos li { position: relative; }
+.caminos .hito { position: absolute; z-index: 1; top: -4.5rem; left: 0; display: grid; place-items: center; width: 5rem; height: 3rem; margin: 0; border-radius: 999px; background: var(--petroleo); color: var(--blanco); font: 600 1.35rem/1 var(--titulos); }
 .caminos h3 { font-size: 1.7rem; }
 .caminos p { margin-top: .7rem; }
 .caminos .dolor { font-weight: 600; color: var(--grafito); }
@@ -183,13 +183,16 @@ a { color: inherit; }
 .beta__texto { display: grid; gap: 1rem; justify-items: start; }
 .beta h4 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
 .etiqueta { padding: .15rem .8rem; border-radius: 999px; background: var(--verde); color: var(--grafito); font-weight: 600; font-size: .92rem; }
+.lista h4 { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; }
+.bandera { flex: none; width: 30px; height: 20px; border-radius: 2px; box-shadow: 0 0 0 1px var(--hormigon); }
+.mercado { padding-left: .75rem; border-left: 2px solid var(--verde); font-weight: 500; color: var(--grafito); }
 .beta .boton { margin-top: .6rem; }
 .beta img { width: 100%; border-radius: 8px 0 0 8px; }
 .lista { border-bottom: 1px solid var(--hormigon); }
-.lista li { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: .5rem 2.5rem; align-items: center; padding-block: 1.5rem; border-top: 1px solid var(--hormigon); }
+.lista li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr); gap: .5rem 2.5rem; align-items: center; padding-block: 1.5rem; border-top: 1px solid var(--hormigon); }
 .lista li::before { content: ""; position: absolute; inset: -1px 0 auto; height: 3px; background: var(--verde); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--sale); }
 .lista li:hover::before, .lista li:focus-within::before { transform: none; }
-.lista h4 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.lista h4 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); }
 .lista .enlace { justify-self: end; }
 
 /* Perfil */
@@ -235,10 +238,10 @@ a { color: inherit; }
   .pausa { bottom: .5rem; }
   .idea .ancho, .cabeza, .trayectoria .ancho, .forma ol, .destacada, .fila, .beta, .mapa .ancho, .perfil .ancho { grid-template-columns: minmax(0, 1fr); }
   .trayectoria__cabeza { position: static; }
-  .caminos { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 4.5rem; }
-  .caminos::before, .caminos::after { top: 0; bottom: 0; left: 1.4rem; right: auto; width: 4px; height: auto; }
+  .caminos { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 6.5rem; }
+  .caminos::before, .caminos::after { top: 0; bottom: 0; left: 2.4rem; right: auto; width: 4px; height: auto; }
   .caminos::after { transform-origin: top; }
-  .caminos li::before { top: 0; left: -4.5rem; }
+  .caminos .hito { top: 0; left: -6.5rem; }
   .filas li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .perfil .ancho { gap: 2.5rem; }
   .perfil img { max-width: 24rem; }

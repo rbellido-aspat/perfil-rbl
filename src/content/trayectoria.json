@@ -3,24 +3,28 @@
   "camino_intro": "Cuatro veces llevé al mercado un concepto que casi nadie pedía todavía. Cambió la tecnología y me reinventé con ella. El oficio fue el mismo: encontrar el dolor y demostrar la solución.",
   "caminos": [
     {
+      "año": "2003",
       "nombre": "Fibra de carbono",
       "texto": "Refuerzo y reparación de hormigón armado.",
       "dolor": "Reforzar una estructura sin demolerla."
     },
     {
+      "año": "2008",
       "nombre": "Radiografía estructural",
       "texto": "Ensayos no destructivos de hormigón, con BDL.",
       "dolor": "Saber qué hay dentro antes de perforar."
     },
     {
+      "año": "2012",
+      "nombre": "Escaneo láser 3D",
+      "texto": "Levantamiento digital de estructuras, con ASPAT.",
+      "dolor": "Conocer una estructura antes de intervenirla."
+    },
+    {
+      "año": "2017",
       "nombre": "Sensores de madurez",
       "texto": "Monitoreo de la resistencia del hormigón, con Giatec.",
       "dolor": "Decidir en obra sin esperar la probeta."
-    },
-    {
-      "nombre": "Escaneo 3D",
-      "texto": "Levantamiento digital de estructuras, con ASPAT.",
-      "dolor": "Conocer una estructura antes de intervenirla."
     }
   ],
   "titulo": "Mente de fundador, cultura de empresa global",

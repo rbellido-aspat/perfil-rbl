@@ -73,7 +73,7 @@ def metodo():
 
 def trayectoria():
     t = TRAYECTORIA
-    caminos = "".join(f'<li data-entra><h3>{e(x["nombre"])}</h3><p>{e(x["texto"])}</p>'
+    caminos = "".join(f'<li data-entra><p class="hito">{e(x["año"])}</p><h3>{e(x["nombre"])}</h3><p>{e(x["texto"])}</p>'
                       f'<p class="dolor">{e(x["dolor"])}</p></li>' for x in t["caminos"])
     etapas = "".join(f'<li data-entra><p class="cuando">{e(x["cuando"])}</p><div><h3>{e(x["titulo"])}</h3>'
                      f'<p>{e(x["texto"])}</p></div></li>' for x in t["etapas"])
@@ -144,17 +144,24 @@ def mapa():
 </div></section>"""
 
 
-def lineas():
-    betas = "".join(f"""<article class="beta" data-entra>
-<div class="beta__texto"><p class="etiqueta">Beta</p><h4>{e(b['nombre'])}</h4><p>{e(b['texto'])}</p>{enlace(b, 'boton boton--azul')}</div>
+def fichas(items, etiqueta=""):
+    marca = f'<p class="etiqueta">{e(etiqueta)}</p>' if etiqueta else ""
+    return "".join(f"""<article class="beta" data-entra>
+<div class="beta__texto">{marca}<h4>{e(b['nombre'])}</h4><p>{e(b['texto'])}</p>{enlace(b, 'boton boton--azul')}</div>
 <img src="/{b['imagen']}.webp" srcset="/{b['imagen']}-720.webp 720w, /{b['imagen']}.webp 1280w" sizes="(max-width: 56rem) 90vw, 40rem" width="1280" height="760" loading="lazy" alt="{e(b['imagen_alt'])}">
-</article>""" for b in LINEAS["betas"])
-    filas = "".join(f'<li data-entra><h4>{e(x["nombre"])}</h4><p>{e(x["texto"])}</p>{enlace(x)}</li>'
+</article>""" for b in items)
+
+
+def lineas():
+    filas = "".join(f'<li data-entra><h4><img class="bandera" src="/banderas/{x["bandera"]}.svg" width="30" height="20" alt="Origen: {e(x["origen"])}">'
+                    f'<span>{e(x["nombre"])}</span><span class="mercado">{e(x["mercado"])}</span></h4><p>{e(x["texto"])}</p>{enlace(x)}</li>'
                     for x in LINEAS["lineas"])
     return f"""<section class="lineas" id="lineas"><div class="ancho">
 <h2>{e(LINEAS['titulo'])}</h2>
 <div class="lineas__cabeza"><h3>{e(LINEAS['betas_titulo'])}</h3><p>{e(LINEAS['betas_intro'])}</p></div>
-{betas}
+{fichas(LINEAS["betas"], "Beta")}
+<div class="lineas__cabeza"><h3>{e(LINEAS['metodo_titulo'])}</h3><p>{e(LINEAS['metodo_intro'])}</p></div>
+{fichas(LINEAS["metodos"])}
 <div class="lineas__cabeza"><h3>En el mercado</h3><p>{e(LINEAS['intro'])}</p></div>
 <ul class="lista">{filas}</ul>
 </div></section>"""
@@ -213,7 +220,7 @@ def main():
     shutil.copytree(SRC / "assets", SALIDA)
     for sufijo in ("480.webp", "960.webp", "960.jpg"):
         shutil.copy(SRC / f"fotos/{SITIO['foto']}-{sufijo}", SALIDA)
-    for b in [*LINEAS["betas"], CONFERENCIAS["destacada"]]:
+    for b in [*LINEAS["betas"], *LINEAS["metodos"], CONFERENCIAS["destacada"]]:
         for sufijo in ("", "-720"):
             shutil.copy(SRC / f"img/{b['imagen']}{sufijo}.webp", SALIDA)
     version = hashlib.sha256((SRC / "assets/site.css").read_bytes()

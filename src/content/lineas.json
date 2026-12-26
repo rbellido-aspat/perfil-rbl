@@ -13,11 +13,54 @@
       "imagen_alt": "Página de antesismo con el semáforo de 21 indicadores de un edificio de 1963"
     }
   ],
+  "metodo_titulo": "Metodología propia",
+  "metodo_intro": "Lo que desarrollé a partir de años de diagnóstico en terreno.",
+  "metodos": [
+    {
+      "nombre": "ERVD-iCOR",
+      "texto": "Después de un sismo, ¿cuánto daño es del terremoto y cuánto ya estaba? Esta evaluación rápida y no destructiva combina durabilidad, corrosión y estado estructural de edificios de hormigón armado. Mide en terreno con el iCOR, equipo de Giatec que estima la corrosión de las armaduras sin picar el recubrimiento.",
+      "accion": "Leer el artículo",
+      "url": "https://www.linkedin.com/pulse/cu%C3%A1nto-da%C3%B1o-pertenece-al-terremoto-y-deterioro-que-ya-rodney-z5krf/",
+      "imagen": "ervd-icor",
+      "imagen_alt": "Equipo iCOR de Giatec midiendo la corrosión de una armadura desde la superficie del hormigón"
+    }
+  ],
   "lineas": [
-    { "nombre": "BDL", "texto": "Diagnóstico y monitoreo de hormigón. Radiografía estructural, armaduras y corrosión, antes de perforar, reparar o intervenir.", "accion": "Ver servicios de BDL", "url": "https://servicios.bdl.cl/" },
-    { "nombre": "Giatec LATAM", "texto": "Sensores y datos en tiempo real para saber cuándo el hormigón está listo.", "accion": "Ver Giatec LATAM", "url": "https://giatec-latam.bdl.cl/" },
-    { "nombre": "NMB Splice Sleeve", "texto": "Conexiones para prefabricados que emulan una estructura monolítica.", "accion": "Ver NMB Splice Sleeve", "url": "https://splicesleeve.bdl.cl/" },
-    { "nombre": "ERVD-iCOR", "texto": "Metodología propia para distinguir el deterioro previo del daño que dejó un sismo.", "accion": "Preguntar por ERVD-iCOR", "url": "correo" },
-    { "nombre": "ASPAT", "texto": "Diagnóstico no destructivo al servicio del patrimonio construido.", "accion": "Conocer ASPAT", "url": "https://www.aspat.cl/" }
+    {
+      "nombre": "BDL",
+      "mercado": "Chile",
+      "origen": "Chile",
+      "bandera": "chile",
+      "texto": "Diagnóstico y monitoreo de hormigón. Radiografía estructural, armaduras y corrosión, antes de perforar, reparar o intervenir.",
+      "accion": "Ver servicios de BDL",
+      "url": "https://servicios.bdl.cl/"
+    },
+    {
+      "nombre": "Giatec",
+      "mercado": "LATAM",
+      "origen": "Canadá",
+      "bandera": "canada",
+      "texto": "Empresa canadiense. Sensores y datos en tiempo real para saber cuándo el hormigón está listo.",
+      "accion": "Ver Giatec LATAM",
+      "url": "https://giatec-latam.bdl.cl/"
+    },
+    {
+      "nombre": "NMB Splice Sleeve",
+      "mercado": "LATAM",
+      "origen": "Japón",
+      "bandera": "japon",
+      "texto": "Empresa japonesa. Conexiones para prefabricados que emulan una estructura monolítica.",
+      "accion": "Ver NMB Splice Sleeve",
+      "url": "https://splicesleeve.bdl.cl/"
+    },
+    {
+      "nombre": "Fundación ASPAT",
+      "mercado": "Chile",
+      "origen": "Chile",
+      "bandera": "chile",
+      "texto": "Diagnóstico no destructivo al servicio del patrimonio construido.",
+      "accion": "Conocer ASPAT",
+      "url": "https://www.aspat.cl/"
+    }
   ]
 }
