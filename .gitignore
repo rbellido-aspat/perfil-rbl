@@ -1,0 +1,13 @@
+# Generado por build.py
+dist/
+dist-borrador/
+__pycache__/
+*.pyc
+
+# El repositorio es público: notas internas y borradores solo en local
+CLAUDE.md
+Interno/
+.claude/
+
+.DS_Store
+Thumbs.db

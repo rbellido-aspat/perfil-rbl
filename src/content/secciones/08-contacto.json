@@ -1,0 +1,7 @@
+{
+  "id": "contacto",
+  "titulo": "Contacto",
+  "publicar": false,
+  "guia": "Una invitación concreta. Los enlaces se definen en site.json.",
+  "parrafos": []
+}
